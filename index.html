@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>BAC STI2D SIN – Analyse détaillée d’une trame réseau</title>
+
+<style>
+body{
+    background:#020617;
+    color:#f8fafc;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:26px;
+    margin:40px;
+    line-height:1.8;
+}
+
+h1{
+    text-align:center;
+    color:#38bdf8;
+    font-size:48px;
+    margin-bottom:40px;
+}
+
+h2{font-size:36px;}
+h3{font-size:30px;}
+
+.section{
+    padding:25px;
+    border-radius:14px;
+    margin-top:35px;
+}
+
+.contexte{background:#0c4a6e;border-left:10px solid #38bdf8;}
+.trame{background:#4c1d95;border-left:10px solid #a78bfa;}
+.questions{background:#7c2d12;border-left:10px solid #fb923c;}
+.correction{background:#14532d;border-left:10px solid #22c55e;display:none;}
+.rappel{background:#78350f;border-left:10px solid #facc15;}
+
+.code{
+    background:#000;
+    color:#00ffcc;
+    padding:20px;
+    border-radius:10px;
+    font-family: "Courier New", monospace;
+    font-size:22px;
+    overflow-x:auto;
+}
+
+button{
+    margin-top:25px;
+    padding:15px 35px;
+    font-size:22px;
+    background:#22c55e;
+    color:#022c22;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+}
+button:hover{background:#16a34a;}
+
+.footer{
+    text-align:center;
+    margin-top:70px;
+    font-size:20px;
+    color:#94a3b8;
+}
+</style>
+
+<script>
+function toggleCorrection(){
+    let c = document.getElementById("corr");
+    c.style.display = (c.style.display === "none") ? "block" : "none";
+}
+</script>
+</head>
+
+<body>
+
+<h1>BAC STI2D – SIN<br>Analyse détaillée d’une trame réseau</h1>
+
+<!-- CONTEXTE -->
+<div class="section contexte">
+<h2>🟦 Contexte</h2>
+<p>
+Deux machines <b>PC1</b> et <b>PC2</b> communiquent sur un réseau <b>TCP/IP</b>.
+La machine <b>PC1</b> envoie une trame Ethernet à <b>PC2</b>
+via un <b>commutateur (Switch)</b>.
+</p>
+</div>
+
+<!-- TRAME -->
+<div class="section trame">
+<h2>🟪 Trame interceptée (binaire)</h2>
+
+<div class="code">
+0000  00000000 00001110 10001100 01110001 00001011 00001100 11001000 01100000<br>
+0008  00000000 01101000 00110111 01000110 00001000 00000000<br>
+0010  01000101 00000000 00000000 10010000 01001010 10011111 01000000 00000000<br>
+0018  10000000 00001010 00000000 00000000 10101100 00010001 00000000 00011110<br>
+0020  10101100 00000001 00000000 00001111
+</div>
+</div>
+
+<!-- QUESTIONS -->
+<div class="section questions">
+<h2>🟧 Travail demandé</h2>
+<ol>
+<li>Adresse MAC du destinataire</li>
+<li>Adresse MAC de l’émetteur</li>
+<li>Adresse IP de l’émetteur</li>
+<li>Adresse IP du destinataire</li>
+</ol>
+
+<button onclick="toggleCorrection()">Afficher / masquer la correction détaillée</button>
+</div>
+
+<!-- CORRECTION -->
+<div id="corr" class="section correction">
+<h2>🟩 Correction détaillée pas à pas</h2>
+
+<h3 style="color:#38bdf8;">🔵 1. Adresse MAC du destinataire</h3>
+<p>
+6 premiers octets :<br>
+<code>00000000 00001110 10001100 01110001 00001011 00001100</code>
+</p>
+<p>
+Méthode : 8 bits → 2 groupes de 4 bits → hexadécimal
+</p>
+<ul>
+<li>0000 0000 → 00</li>
+<li>0000 1110 → 0E</li>
+<li>1000 1100 → 8C</li>
+<li>0111 0001 → 71</li>
+<li>0000 1011 → 0B</li>
+<li>0000 1100 → 0C</li>
+</ul>
+<p><b>MAC destinataire = 00:0E:8C:71:0B:0C</b></p>
+
+<hr>
+
+<h3 style="color:#ef4444;">🔴 2. Adresse MAC de l’émetteur</h3>
+<p>
+6 octets suivants :<br>
+<code>11001000 01100000 00000000 01101000 00110111 01000110</code>
+</p>
+<ul>
+<li>1100 1000 → C8</li>
+<li>0110 0000 → 60</li>
+<li>0000 0000 → 00</li>
+<li>0110 1000 → 68</li>
+<li>0011 0111 → 37</li>
+<li>0100 0110 → 46</li>
+</ul>
+<p><b>MAC émetteur = C8:60:00:68:37:46</b></p>
+
+<hr>
+
+<h3 style="color:#22c55e;">🟢 3. Adresse IP de l’émetteur</h3>
+<p>
+4 octets IP source :<br>
+<code>10101100 00010001 00000000 00011110</code>
+</p>
+<p>
+Conversion binaire → décimal :
+</p>
+<ul>
+<li>10101100 = 128 + 32 + 8 + 4 = <b>172</b></li>
+<li>00010001 = 16 + 1 = <b>17</b></li>
+<li>00000000 = <b>0</b></li>
+<li>00011110 = 16 + 8 + 4 + 2 = <b>30</b></li>
+</ul>
+<p><b>IP émetteur = 172.17.0.30</b></p>
+
+<hr>
+
+<h3 style="color:#a855f7;">🟣 4. Adresse IP du destinataire</h3>
+<p>
+4 octets IP destination :<br>
+<code>10101100 00000001 00000000 00001111</code>
+</p>
+<ul>
+<li>10101100 = <b>172</b></li>
+<li>00000001 = <b>1</b></li>
+<li>00000000 = <b>0</b></li>
+<li>00001111 = 8 + 4 + 2 + 1 = <b>15</b></li>
+</ul>
+<p><b>IP destinataire = 172.1.0.15</b></p>
+
+</div>
+
+<!-- RAPPEL -->
+<div class="section rappel">
+<h2>🟨 Rappel méthode</h2>
+<ul>
+<li>Adresse MAC → binaire → hexadécimal (groupes de 4 bits)</li>
+<li>Adresse IP → binaire → décimal (128 64 32 16 8 4 2 1)</li>
+</ul>
+</div>
+
+<div class="footer">
+BAC STI2D – Spécialité SIN – Réseaux informatiques<br>
+Sujet + correction détaillée complète<br>
+M. BLORFAN © 2025
+</div>
+
+</body>
+</html>
